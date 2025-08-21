@@ -1,0 +1,102 @@
+﻿@page "/"
+@using Microsoft.AspNetCore.Components.Forms
+@using Vasek.Models
+@namespace Vasek.Components.Pages
+@rendermode InteractiveServer
+
+<PageTitle>Moje stránka</PageTitle>
+
+<div class="card mb-4">
+  <div class="card-body">
+    <div class="row g-3">
+      <div class="col-md-3">
+        <label class="form-label">Typ</label>
+        <InputSelect class="form-select"
+                     @bind-Value="SelectedKind"
+                     TValue="Vasek.Components.Pages.Home.AnimalKind">
+          <option value="@Vasek.Components.Pages.Home.AnimalKind.Fish">Rybička</option>
+          <option value="@Vasek.Components.Pages.Home.AnimalKind.Birds">Papoušek</option>
+          <option value="@Vasek.Components.Pages.Home.AnimalKind.Mammal">Savec</option>
+        </InputSelect>
+      </div>
+
+      <div class="col-md-3">
+        <label class="form-label">Název</label>
+        <input class="form-control" @bind="Name" />
+      </div>
+
+      <div class="col-md-2">
+        <label class="form-label">Cena/ks</label>
+        <input type="number" step="0.01" class="form-control" @bind="Price" />
+      </div>
+
+      <div class="col-md-2">
+        <label class="form-label">Ks</label>
+        <input type="number" class="form-control" @bind="TotalPerPiece" />
+      </div>
+
+      <div class="col-md-2">
+        <label class="form-label">Max. velikost</label>
+        <input class="form-control" @bind="MaxSize" />
+      </div>
+
+      <div class="col-md-3">
+        <label class="form-label">Obtížnost</label>
+        <input class="form-control" @bind="Difficulty" />
+      </div>
+
+      <div class="col-md-9">
+        <label class="form-label">Specifika</label>
+        <input class="form-control" placeholder="Odděl čárkou (30 l / Psittacidae / Směs semen)" @bind="SpecificsCsv" />
+      </div>
+
+      <div class="col-12">
+        <button type="button" class="btn btn-primary" @onclick="Add">Přidat</button>
+        <button type="button" class="btn btn-outline-success ms-2" @onclick="QuickAdd">Přidat rychle (bez formuláře)</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p class="text-muted">Počet položek: @Items.Count</p>
+
+<div class="row g-3 mb-3">
+  <div class="col-md-3"><div class="p-3 border rounded">Celk. hodnota: <strong>@SumTotal.ToString("C")</strong></div></div>
+  <div class="col-md-3"><div class="p-3 border rounded">Min cena/ks: <strong>@MinPrice.ToString("C")</strong></div></div>
+  <div class="col-md-3"><div class="p-3 border rounded">Průměr/ks: <strong>@AvgPrice.ToString("C")</strong></div></div>
+  <div class="col-md-3"><div class="p-3 border rounded">Max cena/ks: <strong>@MaxPrice.ToString("C")</strong></div></div>
+</div>
+
+<table class="table table-striped align-middle">
+  <thead class="table-dark">
+    <tr>
+      <th>Typ</th>
+      <th>Název</th>
+      <th>Cena/ks</th>
+      <th>Ks</th>
+      <th>Celkem</th>
+      <th>Max. vel.</th>
+      <th>Obtížnost</th>
+      <th>Specifikace</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    @foreach (var a in Items)
+    {
+      <tr class="@a.Color">
+        <td>@a.Type</td>
+        <td>@a.Name</td>
+        <td>@a.Price.ToString("C2")</td>
+        <td>@a.TotalPerPiece</td>
+        <td>@a.TotalPrice.ToString("C2")</td>
+        <td>@a.MaxSize</td>
+        <td>@a.Difficulty</td>
+        <td>@a.Specification</td>
+        <td class="text-end">
+          <button class="btn btn-sm btn-outline-danger" @onclick="@(() => Remove(a))">Smazat</button>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>
